@@ -7,6 +7,7 @@ import { fileURLToPath } from "url";
 import path from "path";
 
 import { testConnection } from "./src/models/db.js";
+import { initializeUsersTable } from "./src/models/users.js";
 import routes from "./src/routes.js";
 
 // Configure application
@@ -75,6 +76,7 @@ app.use(showServerError);
 const startServer = async () => {
     try {
         await testConnection();
+        await initializeUsersTable();
 
         app.listen(PORT, () => {
             console.log(`Server running at http://localhost:${PORT}`);
