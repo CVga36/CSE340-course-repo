@@ -265,3 +265,17 @@ JOIN public.category c
     ON c.name = mapping.category_name
 
 ON CONFLICT (project_id, category_id) DO NOTHING;
+
+-- ========================================
+-- CSE 340 - Week 05
+-- User accounts for authentication and authorization
+-- ========================================
+
+CREATE TABLE IF NOT EXISTS public.users (
+    user_id SERIAL PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'user',
+    CONSTRAINT users_role_check CHECK (role IN ('user', 'admin'))
+);
