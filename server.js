@@ -7,13 +7,19 @@ import { fileURLToPath } from "url";
 import path from "path";
 
 import { testConnection } from "./src/models/db.js";
-import { initializeUsersTable } from "./src/models/users.js";
+import { initializeUsersTable, ensureAdminTestUser } from "./src/models/users.js";
+import { hashPassword } from "./src/utils/passwords.js";
 import routes from "./src/routes.js";
 
 // Configure application
 const app = express();
 const PORT = process.env.PORT || 3000;
 const NODE_ENV = process.env.NODE_ENV || "development";
+
+if (NODE_ENV === "production") {
+    // Render terminates HTTPS at its proxy.
+    app.set("trust proxy", 1);
+}
 
 // Configure file paths
 const __filename = fileURLToPath(import.meta.url);
@@ -30,7 +36,9 @@ app.use(session({
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
-        sameSite: "lax"
+        sameSite: "lax",
+        secure: NODE_ENV === "production",
+        maxAge: 1000 * 60 * 60 * 4
     }
 }));
 
@@ -41,6 +49,7 @@ app.use(flash());
 app.use((req, res, next) => {
     res.locals.successMessages = req.flash("success");
     res.locals.errorMessages = req.flash("error");
+    res.locals.currentUser = req.session.user || null;
     next();
 });
 
@@ -77,6 +86,15 @@ const startServer = async () => {
     try {
         await testConnection();
         await initializeUsersTable();
+
+        // Grading login: set ADMIN_TEST_PASSWORD in Render Environment.
+        if (process.env.ADMIN_TEST_PASSWORD) {
+            const passwordHash = await hashPassword(process.env.ADMIN_TEST_PASSWORD);
+            await ensureAdminTestUser(passwordHash);
+            console.log("W05 admin testing account is ready.");
+        } else {
+            console.warn("ADMIN_TEST_PASSWORD is not set; grading admin login is not available.");
+        }
 
         app.listen(PORT, () => {
             console.log(`Server running at http://localhost:${PORT}`);
