@@ -1,6 +1,7 @@
 <%- include('partials/header') %>
 
 <main class="container">
+
     <section class="page-header">
         <h1><%= title %></h1>
 
@@ -11,6 +12,13 @@
     </section>
 
     <section class="organizations">
+
+        <!-- Create new organization -->
+        <p>
+            <a href="/new-organization" class="action-button">
+                Create New Organization
+            </a>
+        </p>
 
         <h2>Our Community Partners</h2>
 
@@ -26,10 +34,10 @@
                     >
 
                     <h3>
-    <a href="/organization/<%= organization.organization_id %>">
-        <%= organization.name %>
-    </a>
-</h3>
+                        <a href="/organization/<%= organization.organization_id %>">
+                            <%= organization.name %>
+                        </a>
+                    </h3>
 
                     <p>
                         <%= organization.description %>

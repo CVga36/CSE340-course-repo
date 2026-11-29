@@ -27,16 +27,42 @@
             day: 'numeric'
         }) %>
     </p>
-<h3>Categories</h3>
 
-<div class="category-tags">
-    <% categories.forEach(category => { %>
-        <a href="/category/<%= category.category_id %>">
-            <%= category.name %>
+    <p>
+        <a
+            href="/edit-project/<%= project.project_id %>"
+            class="action-button"
+        >
+            Edit Project
         </a>
-    <% }); %>
-</div>
-    <a href="/projects">Back to Projects</a>
+    </p>
+
+    <h2>Categories</h2>
+
+    <div class="category-tags">
+        <% if (categories.length === 0) { %>
+            <p>No categories assigned yet.</p>
+        <% } else { %>
+            <% categories.forEach(category => { %>
+                <a href="/category/<%= category.category_id %>">
+                    <%= category.name %>
+                </a>
+            <% }); %>
+        <% } %>
+    </div>
+
+    <p>
+        <a
+            href="/project/<%= project.project_id %>/categories"
+            class="action-button"
+        >
+            Assign Categories
+        </a>
+    </p>
+
+    <p>
+        <a href="/projects">Back to Projects</a>
+    </p>
 
 </main>
 

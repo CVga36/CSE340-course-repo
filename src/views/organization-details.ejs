@@ -1,6 +1,7 @@
 <%- include("partials/header") %>
 
-<main>
+<main class="container">
+
     <h1><%= organization.name %></h1>
 
     <p><%= organization.description %></p>
@@ -8,6 +9,15 @@
     <p>
         <strong>Email:</strong>
         <%= organization.contact_email %>
+    </p>
+
+    <p>
+        <a
+            href="/edit-organization/<%= organization.organization_id %>"
+            class="action-button"
+        >
+            Edit Organization
+        </a>
     </p>
 
     <h2>Service Projects</h2>
@@ -25,6 +35,11 @@
             <% }); %>
         </ul>
     <% } %>
+
+    <p>
+        <a href="/organizations">Back to Organizations</a>
+    </p>
+
 </main>
 
 <%- include("partials/footer") %>

@@ -4,6 +4,15 @@
 
     <h1><%= category.name %></h1>
 
+    <p>
+        <a
+            href="/edit-category/<%= category.category_id %>"
+            class="action-button"
+        >
+            Edit Category
+        </a>
+    </p>
+
     <h2>Service Projects</h2>
 
     <% if (projects.length === 0) { %>
@@ -20,7 +29,9 @@
         </ul>
     <% } %>
 
-    <a href="/categories">Back to Categories</a>
+    <p>
+        <a href="/categories">Back to Categories</a>
+    </p>
 
 </main>
 
