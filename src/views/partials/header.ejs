@@ -19,6 +19,28 @@
                 <li><a href="/organizations">Organizations</a></li>
                 <li><a href="/projects">Projects</a></li>
                 <li><a href="/categories">Categories</a></li>
+                <% if (currentUser) { %>
+                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li>
+                        <form action="/logout" method="POST" class="nav-form">
+                            <button type="submit" class="nav-logout">Log Out</button>
+                        </form>
+                    </li>
+                <% } else { %>
+                    <li><a href="/login">Log In</a></li>
+                    <li><a href="/register">Register</a></li>
+                <% } %>
             </ul>
         </nav>
     </header>
+
+    <% if (successMessages.length || errorMessages.length) { %>
+        <div class="status-messages" aria-live="polite">
+            <% successMessages.forEach(message => { %>
+                <p class="success-message" role="status"><%= message %></p>
+            <% }); %>
+            <% errorMessages.forEach(message => { %>
+                <p class="error-message" role="alert"><%= message %></p>
+            <% }); %>
+        </div>
+    <% } %>
