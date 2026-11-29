@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+
+<main class="container">
+    <section class="auth-card" aria-labelledby="login-title">
+        <h1 id="login-title">Log In</h1>
+        <p>Welcome back to Service Network.</p>
+
+        <% if (errors.length) { %>
+            <div class="error-message" role="alert">
+                <ul><% errors.forEach(error => { %><li><%= error.msg %></li><% }) %></ul>
+            </div>
+        <% } %>
+
+        <form action="/login" method="POST">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" maxlength="255"
+                    value="<%= formData.email || '' %>" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password"
+                    autocomplete="current-password" required>
+            </div>
+            <button class="action-button" type="submit">Log In</button>
+        </form>
+        <p>New here? <a href="/register">Create an account</a>.</p>
+    </section>
+</main>
+
+<%- include('partials/footer') %>
