@@ -323,3 +323,142 @@ a:focus-visible {
     border-radius: 5px;
     margin: 20px 0;
 }
+
+/* ==========================================
+   Week 05 - Authentication and Dashboard
+   ========================================== */
+
+.status-messages {
+    max-width: 1000px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+}
+
+.error-message {
+    background: #fff0ed;
+    border: 1px solid #e7a597;
+    border-radius: 8px;
+    color: #8b2418;
+    padding: 14px 18px;
+    margin: 16px 0;
+}
+
+.error-message ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.nav-form {
+    margin: 0;
+}
+
+.site-header nav .nav-logout {
+    font: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    background: transparent;
+    color: #fff;
+    border: 0;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.site-header nav .nav-logout:hover,
+.site-header nav .nav-logout:focus-visible {
+    background: #285c7d;
+}
+
+.auth-card,
+.dashboard-panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: clamp(22px, 5vw, 45px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .05);
+}
+
+.dashboard-panel {
+    max-width: 950px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    max-width: 100%;
+    padding: 11px 12px;
+    font: inherit;
+    border-radius: 6px;
+    border: 1px solid #8996a7;
+}
+
+.form-group input:focus-visible,
+.form-group textarea:focus-visible,
+.form-group select:focus-visible,
+button:focus-visible {
+    outline: 3px solid #e69b27;
+    outline-offset: 2px;
+}
+
+.action-button {
+    display: inline-block;
+    padding: 12px 22px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    background: var(--secondary);
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.users-table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+}
+
+.users-table caption {
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.users-table th,
+.users-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.users-table th {
+    background: #e6eef4;
+}
+
+@media (max-width: 768px) {
+    .site-header nav .nav-logout {
+        font-size: 13px;
+        padding: 8px 4px;
+    }
+}
