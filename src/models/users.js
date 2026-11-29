@@ -50,10 +50,26 @@ const createUser = async ({ name, email, passwordHash }) => {
     return result.rows[0];
 };
 
+
+// Create or update only the dedicated grading account when the password
+// is provided through the server environment. Never commit the password.
+const ensureAdminTestUser = async (passwordHash) => {
+    await db.query(
+        `INSERT INTO public.users (name, email, password_hash, role)
+         VALUES ($1, $2, $3, 'admin')
+         ON CONFLICT (email) DO UPDATE SET
+             name = EXCLUDED.name,
+             password_hash = EXCLUDED.password_hash,
+             role = 'admin'`,
+        ["W05 Test Administrator", "admin@example.com", passwordHash]
+    );
+};
+
 export {
     initializeUsersTable,
     getAllUsers,
     getUserById,
     getUserByEmail,
-    createUser
+    createUser,
+    ensureAdminTestUser
 };
