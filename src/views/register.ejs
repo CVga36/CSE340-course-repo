@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+
+<main class="container">
+    <section class="auth-card" aria-labelledby="register-title">
+        <h1 id="register-title">Create Account</h1>
+        <p>Register to access your Service Network dashboard.</p>
+
+        <% if (errors.length) { %>
+            <div class="error-message" role="alert">
+                <ul><% errors.forEach(error => { %><li><%= error.msg %></li><% }) %></ul>
+            </div>
+        <% } %>
+
+        <form action="/register" method="POST">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input id="name" name="name" type="text" maxlength="150"
+                    value="<%= formData.name || '' %>" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" maxlength="255"
+                    value="<%= formData.email || '' %>" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password (at least 6 characters)</label>
+                <input id="password" name="password" type="password"
+                    minlength="6" maxlength="72" autocomplete="new-password" required>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input id="confirmPassword" name="confirmPassword" type="password"
+                    minlength="6" maxlength="72" autocomplete="new-password" required>
+            </div>
+            <button class="action-button" type="submit">Create Account</button>
+        </form>
+        <p>Already registered? <a href="/login">Log in</a>.</p>
+    </section>
+</main>
+
+<%- include('partials/footer') %>
