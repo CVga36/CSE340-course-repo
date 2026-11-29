@@ -34,10 +34,32 @@ import {
     saveCategoryChanges
 } from "./controllers/categories.js";
 
+import {
+    registerValidation,
+    loginValidation,
+    showRegister,
+    registerUser,
+    showLogin,
+    loginUser,
+    logoutUser
+} from "./controllers/auth.js";
+
+import { showDashboard, showUsers } from "./controllers/dashboard.js";
+import { requireLogin, requireRole } from "./middleware/auth.js";
+
 const router = Router();
 
 // Home
 router.get("/", showHomePage);
+
+// Authentication and authorization (W05)
+router.get("/register", showRegister);
+router.post("/register", registerValidation, registerUser);
+router.get("/login", showLogin);
+router.post("/login", loginValidation, loginUser);
+router.post("/logout", requireLogin, logoutUser);
+router.get("/dashboard", requireLogin, showDashboard);
+router.get("/users", requireLogin, requireRole("admin"), showUsers);
 
 // Organizations
 router.get("/organizations", showOrganizations);
