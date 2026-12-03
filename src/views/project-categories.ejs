@@ -3,35 +3,56 @@
 <main class="container">
 
     <h1><%= title %></h1>
+
     <h2><%= project.title %></h2>
 
-    <form action="/project/<%= project.project_id %>/categories" method="POST">
+    <p>Select the categories that belong to this project.</p>
 
-        <fieldset>
-            <legend>Select Categories</legend>
+    <form
+        action="/project/<%= project.project_id %>/categories"
+        method="POST"
+    >
+
+        <fieldset class="category-list">
+
+            <legend>Project Categories</legend>
 
             <% categories.forEach(category => { %>
-                <div class="form-group">
-                    <label>
+
+                <div class="category-option">
+
+                    <label for="category-<%= category.category_id %>">
+
                         <input
                             type="checkbox"
+                            id="category-<%= category.category_id %>"
                             name="categoryIds"
                             value="<%= category.category_id %>"
                             <%= selectedCategoryIds.includes(Number(category.category_id)) ? 'checked' : '' %>
                         >
-                        <%= category.name %>
+
+                        <span><%= category.name %></span>
+
                     </label>
+
                 </div>
+
             <% }); %>
 
         </fieldset>
 
-        <button type="submit">Save Categories</button>
+        <p>
+            <button type="submit" class="action-button">
+                Save Categories
+            </button>
+        </p>
 
     </form>
 
     <p>
-        <a href="/project/<%= project.project_id %>">Back to Project</a>
+        <a href="/project/<%= project.project_id %>">
+            Back to Project
+        </a>
     </p>
 
 </main>

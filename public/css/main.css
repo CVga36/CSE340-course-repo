@@ -462,3 +462,44 @@ button:focus-visible {
         padding: 8px 4px;
     }
 }
+
+/* Project category selection */
+
+.category-list {
+    max-width: 600px;
+    padding: 20px;
+    border: 1px solid #dce5ee;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.category-list legend {
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+.category-option {
+    margin-bottom: 12px;
+}
+
+.category-option label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #dce5ee;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.category-option label:hover {
+    background-color: #f4f7fb;
+}
+
+.category-option input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #123653;
+}
