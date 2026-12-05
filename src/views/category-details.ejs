@@ -4,14 +4,16 @@
 
     <h1><%= category.name %></h1>
 
-    <p>
-        <a
-            href="/edit-category/<%= category.category_id %>"
-            class="action-button"
-        >
-            Edit Category
-        </a>
-    </p>
+    <% if (currentUser && currentUser.role === "admin") { %>
+        <p>
+            <a
+                href="/edit-category/<%= category.category_id %>"
+                class="action-button"
+            >
+                Edit Category
+            </a>
+        </p>
+    <% } %>
 
     <h2>Service Projects</h2>
 

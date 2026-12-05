@@ -11,14 +11,16 @@
         <%= organization.contact_email %>
     </p>
 
-    <p>
-        <a
-            href="/edit-organization/<%= organization.organization_id %>"
-            class="action-button"
-        >
-            Edit Organization
-        </a>
-    </p>
+    <% if (currentUser && currentUser.role === "admin") { %>
+        <p>
+            <a
+                href="/edit-organization/<%= organization.organization_id %>"
+                class="action-button"
+            >
+                Edit Organization
+            </a>
+        </p>
+    <% } %>
 
     <h2>Service Projects</h2>
 

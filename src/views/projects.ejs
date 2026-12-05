@@ -13,11 +13,13 @@
 
     <section class="projects">
 
-        <p>
-            <a href="/new-project" class="action-button">
-                Create New Project
-            </a>
-        </p>
+        <% if (currentUser && currentUser.role === "admin") { %>
+            <p>
+                <a href="/new-project" class="action-button">
+                    Create New Project
+                </a>
+            </p>
+        <% } %>
 
         <h2>Available Service Projects</h2>
 

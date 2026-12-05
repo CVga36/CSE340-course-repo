@@ -14,12 +14,13 @@
     <section class="organizations">
 
         <!-- Create new organization -->
-        <p>
-            <a href="/new-organization" class="action-button">
-                Create New Organization
-            </a>
-        </p>
-
+        <% if (currentUser && currentUser.role === "admin") { %>
+    <p>
+        <a href="/new-organization" class="action-button">
+            Create New Organization
+        </a>
+    </p>
+<% } %>
         <h2>Our Community Partners</h2>
 
         <div class="organization-grid">

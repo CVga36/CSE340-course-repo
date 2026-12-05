@@ -28,14 +28,16 @@
         }) %>
     </p>
 
-    <p>
-        <a
-            href="/edit-project/<%= project.project_id %>"
-            class="action-button"
-        >
-            Edit Project
-        </a>
-    </p>
+    <% if (currentUser && currentUser.role === "admin") { %>
+        <p>
+            <a
+                href="/edit-project/<%= project.project_id %>"
+                class="action-button"
+            >
+                Edit Project
+            </a>
+        </p>
+    <% } %>
 
     <h2>Categories</h2>
 
@@ -51,14 +53,16 @@
         <% } %>
     </div>
 
-    <p>
-        <a
-            href="/project/<%= project.project_id %>/categories"
-            class="action-button"
-        >
-            Assign Categories
-        </a>
-    </p>
+    <% if (currentUser && currentUser.role === "admin") { %>
+        <p>
+            <a
+                href="/project/<%= project.project_id %>/categories"
+                class="action-button"
+            >
+                Assign Categories
+            </a>
+        </p>
+    <% } %>
 
     <p>
         <a href="/projects">Back to Projects</a>
