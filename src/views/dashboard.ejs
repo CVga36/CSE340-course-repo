@@ -1,22 +1,106 @@
 <%- include('partials/header') %>
 
 <main class="container">
+
     <section class="page-header">
         <h1>My Dashboard</h1>
         <p>Welcome, <%= currentUser.name %>!</p>
     </section>
 
     <section class="dashboard-panel">
+
         <h2>Account Information</h2>
-        <p><strong>Email:</strong> <%= currentUser.email %></p>
-        <p><strong>Role:</strong> <%= currentUser.role %></p>
+
+        <p>
+            <strong>Email:</strong>
+            <%= currentUser.email %>
+        </p>
+
+        <p>
+            <strong>Role:</strong>
+            <%= currentUser.role %>
+        </p>
 
         <% if (currentUser.role === "admin") { %>
             <p>
-                <a class="action-button" href="/users">View Registered Users</a>
+                <a class="action-button" href="/users">
+                    View Registered Users
+                </a>
             </p>
         <% } %>
+
     </section>
+
+    <!-- Volunteer Projects -->
+    <section class="dashboard-panel">
+
+        <h2>My Volunteer Projects</h2>
+
+        <% if (volunteerProjects.length === 0) { %>
+
+            <p>You are not volunteering for any projects yet.</p>
+
+            <p>
+                <a href="/projects" class="action-button">
+                    Browse Projects
+                </a>
+            </p>
+
+        <% } else { %>
+
+            <ul class="volunteer-project-list">
+
+                <% volunteerProjects.forEach(project => { %>
+
+                    <li>
+
+                        <h3>
+                            <a href="/project/<%= project.project_id %>">
+                                <%= project.title %>
+                            </a>
+                        </h3>
+
+                        <p>
+                            <strong>Location:</strong>
+                            <%= project.location %>
+                        </p>
+
+                        <p>
+                            <strong>Date:</strong>
+                            <%= new Date(project.project_date).toLocaleDateString('en-US', {
+                                timeZone: 'UTC',
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric'
+                            }) %>
+                        </p>
+
+                        <form
+                            action="/project/<%= project.project_id %>/leave"
+                            method="POST"
+                        >
+                            <input
+                                type="hidden"
+                                name="from"
+                                value="dashboard"
+                            >
+
+                            <button type="submit" class="action-button">
+                                Remove My Registration
+                            </button>
+
+                        </form>
+
+                    </li>
+
+                <% }); %>
+
+            </ul>
+
+        <% } %>
+
+    </section>
+
 </main>
 
 <%- include('partials/footer') %>

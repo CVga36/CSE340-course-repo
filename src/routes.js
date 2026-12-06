@@ -55,6 +55,11 @@ import {
     requireRole
 } from "./middleware/auth.js";
 
+import {
+    joinProject,
+    leaveProject
+} from "./controllers/volunteers.js";
+
 const router = Router();
 
 // Home
@@ -71,6 +76,20 @@ router.post("/logout", requireLogin, logoutUser);
 
 // Dashboard
 router.get("/dashboard", requireLogin, showDashboard);
+
+// Volunteer for a project
+router.post(
+    "/project/:id/volunteer",
+    requireLogin,
+    joinProject
+);
+
+// Leave a project
+router.post(
+    "/project/:id/leave",
+    requireLogin,
+    leaveProject
+);
 
 // Admin users page
 router.get(

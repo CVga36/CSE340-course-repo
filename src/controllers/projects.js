@@ -10,6 +10,8 @@ import {
 import { getCategoriesByProjectId } from "../models/categories.js";
 import { getAllOrganizations } from "../models/organizations.js";
 
+import { isVolunteer } from "../models/volunteers.js";
+
 // Project form validation
 const projectValidation = [
     body("title")
@@ -66,11 +68,23 @@ const showProjectDetails = async (req, res, next) => {
 
         const categories = await getCategoriesByProjectId(req.params.id);
 
+        // Check if the user is volunteering
+        let volunteering = false;
+
+        if (req.session.user) {
+            volunteering = await isVolunteer(
+                req.session.user.user_id,
+                project.project_id
+            );
+        }
+
         res.render("project-details", {
             title: project.title,
             project,
-            categories
+            categories,
+            volunteering
         });
+
     } catch (error) {
         console.error("Error loading project:", error.message);
         next(error);

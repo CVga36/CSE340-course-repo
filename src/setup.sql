@@ -279,3 +279,20 @@ CREATE TABLE IF NOT EXISTS public.users (
     role VARCHAR(20) NOT NULL DEFAULT 'user',
     CONSTRAINT users_role_check CHECK (role IN ('user', 'admin'))
 );
+
+-- Week 06 - Project Volunteers
+
+CREATE TABLE IF NOT EXISTS public.project_volunteer (
+    user_id INTEGER NOT NULL,
+    project_id INTEGER NOT NULL,
+
+    PRIMARY KEY (user_id, project_id),
+
+    FOREIGN KEY (user_id)
+        REFERENCES public.users(user_id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (project_id)
+        REFERENCES public.project(project_id)
+        ON DELETE CASCADE
+);

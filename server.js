@@ -8,6 +8,7 @@ import path from "path";
 
 import { testConnection } from "./src/models/db.js";
 import { initializeUsersTable, ensureAdminTestUser } from "./src/models/users.js";
+import { initializeVolunteerTable } from "./src/models/volunteers.js";
 import { hashPassword } from "./src/utils/passwords.js";
 import routes from "./src/routes.js";
 
@@ -86,6 +87,7 @@ const startServer = async () => {
     try {
         await testConnection();
         await initializeUsersTable();
+        await initializeVolunteerTable();
 
         // Grading login: set ADMIN_TEST_PASSWORD in Render Environment.
         if (process.env.ADMIN_TEST_PASSWORD) {

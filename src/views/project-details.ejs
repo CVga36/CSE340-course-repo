@@ -38,7 +38,44 @@
             </a>
         </p>
     <% } %>
+<!-- Volunteer Section -->
+<% if (currentUser) { %>
 
+    <section class="volunteer-section">
+
+        <h2>Volunteer for This Project</h2>
+
+        <% if (volunteering) { %>
+
+            <p>You are volunteering for this project.</p>
+
+            <form
+                action="/project/<%= project.project_id %>/leave"
+                method="POST"
+            >
+                <button type="submit" class="action-button">
+                    Remove My Registration
+                </button>
+            </form>
+
+        <% } else { %>
+
+            <p>Would you like to help with this project?</p>
+
+            <form
+                action="/project/<%= project.project_id %>/volunteer"
+                method="POST"
+            >
+                <button type="submit" class="action-button">
+                    Volunteer for This Project
+                </button>
+            </form>
+
+        <% } %>
+
+    </section>
+
+<% } %>
     <h2>Categories</h2>
 
     <div class="category-tags">
